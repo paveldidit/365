@@ -58,7 +58,7 @@ async function transact(mode, action) {
 
 const generationRange = (id) => IDBKeyRange.bound([id, 0], [id, 1000]);
 
-/** { generation, days, titles } or null if nothing has been loaded yet. */
+/** { generation, days, titles, showDate } or null if nothing has been loaded yet. */
 export function readState() {
   return transact('readonly', (photos, state, done) => {
     state.get('current').onsuccess = (event) => done(event.target.result ?? null);
@@ -89,6 +89,7 @@ export function commitGeneration(generation, days, titles) {
           generation,
           days: [...days].sort((a, b) => a - b),
           titles: titles ?? { common: previous?.titles.common ?? '', days: {} },
+          showDate: previous?.showDate ?? true, // missing in data from the first version
         };
         state.put(next, 'current');
         done(next);
@@ -109,16 +110,24 @@ export function removeOtherGenerations() {
   });
 }
 
-export function saveCommonTitle(title) {
+function changeState(change) {
   return transact('readwrite', (photos, state, done) => {
     state.get('current').onsuccess = (event) => {
       const current = event.target.result;
       if (!current) return;
-      const next = { ...current, titles: { ...current.titles, common: title } };
+      const next = { ...current, ...change(current) };
       state.put(next, 'current');
       done(next);
     };
   });
+}
+
+export function saveCommonTitle(title) {
+  return changeState((current) => ({ titles: { ...current.titles, common: title } }));
+}
+
+export function saveShowDate(showDate) {
+  return changeState(() => ({ showDate }));
 }
 
 export function deleteEverything() {
