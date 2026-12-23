@@ -1,7 +1,7 @@
-import { dayFromDate, formatDay, millisecondsUntilMidnight, resolvePhotoDay } from './shared/calendar.js';
+import { dayFromDate, formatDay, googlePhotosLink, millisecondsUntilMidnight, resolvePhotoDay } from './shared/calendar.js';
 import { cleanTitle, titleFor } from './shared/titles.js';
 import { cleanUpInterruptedImport, importZip } from './importer.js';
-import { deleteEverything, readPhoto, readState, saveCommonTitle, saveShowDate } from './storage.js';
+import { deleteEverything, readPhoto, readState, saveCommonTitle, saveRoundCorners, saveShowDate } from './storage.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -73,6 +73,11 @@ function showStorageError() {
   });
 }
 
+/** Photos have square corners unless this is switched on in the menu. */
+function applyCorners() {
+  document.body.classList.toggle('round-corners', state?.roundCorners === true);
+}
+
 async function showDay() {
   view = 'day';
   await refreshDay();
@@ -110,6 +115,8 @@ async function refreshDay() {
     $('day-title').hidden = !title;
     $('day-date').textContent = formatDay(day);
     $('day-date').hidden = state.showDate === false;
+    $('day-more').href = googlePhotosLink(day);
+    applyCorners();
     $('day-photo').alt = `Foto zum ${formatDay(day)}`;
     $('card-view').hidden = true;
     $('day-view').hidden = false;
@@ -137,7 +144,11 @@ function fitPhoto() {
   const date = $('day-date');
   const width = Math.min($('stage').clientWidth - parseFloat(stage.paddingLeft) - parseFloat(stage.paddingRight), 760);
   const dateHeight = date.hidden ? 0 : date.offsetHeight + parseFloat(getComputedStyle(date).marginTop);
-  const space = $('stage').clientHeight - parseFloat(stage.paddingBottom) - dateHeight;
+  const more = $('day-more');
+  const moreStyle = getComputedStyle(more);
+  // On a phone in landscape the button sits in the corner and takes no height.
+  const moreHeight = moreStyle.position === 'absolute' ? 0 : more.offsetHeight + parseFloat(moreStyle.getPropertyValue('--gap'));
+  const space = $('stage').clientHeight - parseFloat(stage.paddingBottom) - dateHeight - moreHeight;
   // Middle of the screen, measured from the top of the stage.
   const middle = ($('day-view').clientHeight + missing) / 2 - statusBar - $('title-area').offsetHeight;
   const centered = 2 * Math.min(middle, space - middle);
@@ -227,6 +238,7 @@ async function showLoaded(rejected) {
   const photo = await readPhoto(state.generation, photoDay).catch(() => null);
   const url = photo && URL.createObjectURL(photo);
   if (url) $('card-photo').onload = () => URL.revokeObjectURL(url);
+  applyCorners();
   const count = state.days.length;
   showCard({
     heading: count === 1 ? '1 Foto ist da' : `${count} Fotos sind da`,
@@ -266,6 +278,8 @@ function openMenu() {
     : 'Steht über jedem Foto, das keinen eigenen Titel hat.';
   $('date-switch').checked = state.showDate !== false;
   $('date-hint').textContent = 'Steht unter dem Foto.';
+  $('corners-switch').checked = state.roundCorners === true;
+  $('corners-hint').textContent = 'Rundet die Ecken der Fotos ab.';
   showDeleteQuestion(false);
   openDialog($('menu'));
 }
@@ -287,15 +301,15 @@ async function saveTitle() {
   }
 }
 
-async function saveDateSwitch() {
-  const showDate = $('date-switch').checked;
+async function saveSwitch(name, save) {
+  const checked = $(`${name}-switch`).checked;
   try {
-    await saveShowDate(showDate);
+    await save(checked);
     await refreshDay();
   } catch (error) {
     console.error(error);
-    $('date-switch').checked = !showDate;
-    $('date-hint').textContent = 'Die Einstellung konnte nicht gespeichert werden.';
+    $(`${name}-switch`).checked = !checked;
+    $(`${name}-hint`).textContent = 'Die Einstellung konnte nicht gespeichert werden.';
   }
 }
 
@@ -309,6 +323,7 @@ async function deleteAll() {
     return;
   }
   state = null;
+  applyCorners();
   shownPhoto = '';
   $('day-photo').removeAttribute('src');
   if (photoUrl) URL.revokeObjectURL(photoUrl);
@@ -393,7 +408,8 @@ $('confirm-delete').addEventListener('click', deleteAll);
 $('menu-done').addEventListener('click', () => $('menu').close());
 $('guide-done').addEventListener('click', () => $('guide').close());
 $('title-input').addEventListener('input', saveTitle);
-$('date-switch').addEventListener('change', saveDateSwitch);
+$('date-switch').addEventListener('change', () => saveSwitch('date', saveShowDate));
+$('corners-switch').addEventListener('change', () => saveSwitch('corners', saveRoundCorners));
 $('title-input').addEventListener('keydown', (event) => { if (event.key === 'Enter') event.target.blur(); });
 $('menu').addEventListener('pointerdown', (event) => { if (event.target === $('menu')) $('menu').close(); });
 listenForLongPress($('title-area'));

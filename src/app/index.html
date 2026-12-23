@@ -29,6 +29,7 @@
   <div id="stage" class="stage">
     <div id="day-frame" class="day-frame"><img id="day-photo" alt="Foto des Tages" draggable="false"></div>
     <p id="day-date" class="day-date"></p>
+    <a id="day-more" class="button day-more" target="_blank" rel="noopener noreferrer">Weitere Fotos dieses Tages</a>
   </div>
 </main>
 
@@ -59,6 +60,7 @@
     </div>
     <div id="menu-rows">
       <label class="menu-row menu-switch"><span id="date-label">Datum anzeigen</span><small id="date-hint">Steht unter dem Foto.</small><input id="date-switch" type="checkbox" role="switch" aria-labelledby="date-label" aria-describedby="date-hint"></label>
+      <label class="menu-row menu-switch"><span id="corners-label">Runde Ecken</span><small id="corners-hint">Rundet die Ecken der Fotos ab.</small><input id="corners-switch" type="checkbox" role="switch" aria-labelledby="corners-label" aria-describedby="corners-hint"></label>
       <button id="menu-load" class="menu-row" type="button"><span>Andere Fotos laden</span><small>Ersetzt die jetzigen Fotos durch eine neue ZIP-Datei.</small></button>
       <button id="menu-guide" class="menu-row" type="button"><span>Anleitung</span><small>Installieren, Fotos laden, tägliche Mitteilung.</small></button>
       <button id="menu-delete" class="menu-row menu-row-warning" type="button"><span>Alles löschen</span><small>Entfernt alle Fotos und Titel aus dieser App.</small></button>
