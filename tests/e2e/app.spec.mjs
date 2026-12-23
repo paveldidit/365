@@ -252,7 +252,7 @@ test('layout follows the design and never crops', async ({ app, page, image }) =
   await app.showDay();
   const measure = () => page.evaluate(() => {
     const box = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height }; };
-    return { title: box('day-title'), frame: box('day-frame'), photo: box('day-photo'), date: box('day-date'), scroll: document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight };
+    return { title: box('day-title'), frame: box('day-frame'), photo: box('day-photo'), date: box('day-date'), more: box('day-more'), scroll: document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight };
   });
   let boxes = await measure();
   expect(boxes.title.top).toBeGreaterThan(70);
@@ -277,6 +277,11 @@ test('layout follows the design and never crops', async ({ app, page, image }) =
       expect(Math.abs((boxes.frame.top + boxes.frame.bottom - height) / 2), where).toBeLessThan(1);
       expect(Math.abs((boxes.frame.left + boxes.frame.right - width) / 2), where).toBeLessThan(1);
       expect(boxes.date.bottom, where).toBeLessThanOrEqual(height);
+      expect(boxes.more.bottom, where).toBeLessThanOrEqual(height);
+      expect(boxes.more.height, where).toBeGreaterThanOrEqual(40);
+      const apart = (box) => boxes.more.top >= box.bottom || boxes.more.left >= box.right;
+      expect(apart(boxes.date), where).toBe(true);
+      expect(apart(boxes.frame), where).toBe(true);
     }
   }
 });
@@ -328,6 +333,36 @@ test('menu: the date can be switched off and stays off', async ({ app, page, ima
   await expect(app.date).toBeVisible();
 });
 
+test('menu: photos are square until round corners are switched on', async ({ app, page, image }) => {
+  await app.open({ now: NOON });
+  await loadThree(app, image);
+  const toggle = page.getByRole('switch', { name: 'Runde Ecken' });
+  const openMenu = () => page.getByRole('button', { name: 'Menü öffnen' }).press('Enter');
+  await expect(app.photo).toHaveCSS('border-radius', '0px');
+  await openMenu();
+  await expect(toggle).not.toBeChecked();
+  await toggle.click();
+  await expect(app.photo).toHaveCSS('border-radius', '24px');
+  await page.reload();
+  await expect(app.photo).toHaveCSS('border-radius', '24px');
+  await loadThree(app, image);
+  await expect(app.photo).toHaveCSS('border-radius', '24px');
+  await openMenu();
+  await toggle.click();
+  await expect(app.photo).toHaveCSS('border-radius', '0px');
+});
+
+test('the button leads to this day in Google Photos and follows the date', async ({ app, page, image }) => {
+  await app.open({ now: NOON });
+  await loadThree(app, image);
+  const more = page.getByRole('link', { name: 'Weitere Fotos dieses Tages' });
+  await expect(more).toBeInViewport({ ratio: 1 });
+  await expect(more).toHaveAttribute('href', 'https://photos.google.com/search/23.%20Dezember');
+  await page.clock.setSystemTime(new Date('2028-03-01T08:00:00+01:00'));
+  await page.evaluate(() => dispatchEvent(new Event('pageshow')));
+  await expect(more).toHaveAttribute('href', 'https://photos.google.com/search/1.%20M%C3%A4rz');
+});
+
 test('a very large system font keeps everything reachable', async ({ app, page, image }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await app.open({ now: NOON });
@@ -341,6 +376,7 @@ test('a very large system font keeps everything reachable', async ({ app, page, 
   await loadThree(app, image);
   expect(await fits()).toBe(true);
   await expect(app.date).toBeInViewport();
+  await expect(page.locator('#day-more')).toBeInViewport({ ratio: 1 });
   await page.getByRole('button', { name: 'Menü öffnen' }).press('Enter');
   expect(await page.evaluate(() => { const menu = document.querySelector('#menu'); return menu.scrollWidth <= menu.clientWidth; })).toBe(true);
   await page.getByRole('button', { name: 'Fertig' }).click();
