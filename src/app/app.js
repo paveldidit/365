@@ -374,7 +374,7 @@ listenForLongPress($('title-area'));
 document.addEventListener('visibilitychange', onReturn);
 addEventListener('pageshow', onReturn);
 addEventListener('resize', fitPhoto);
-new ResizeObserver(() => requestAnimationFrame(fitPhoto)).observe($('stage'));
+document.fonts?.addEventListener?.('loadingdone', fitPhoto); // the title can wrap differently with the real font
 scheduleMidnight();
 setInterval(() => { if (view === 'day' && document.visibilityState === 'visible') refreshDay(); }, 60000);
 
