@@ -1,6 +1,6 @@
 # Stand
 
-App und Mac-Seite sind gebaut und lokal getestet. Veröffentlicht wird automatisch, sobald der Stand in `main` ist.
+App und Mac-Seite sind veröffentlicht: https://paveldidit.github.io/365/ und https://paveldidit.github.io/365/paket/. Jede Übernahme in `main` veröffentlicht automatisch, wenn die Tests grün sind.
 
 ## Was gilt und warum
 
