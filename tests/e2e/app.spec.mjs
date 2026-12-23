@@ -75,7 +75,7 @@ test('works without any connection', async ({ app, page, image, server }) => {
   await page.reload();
   await expect(app.title).toHaveText('Unser Kalender');
   expect(await app.color()).toBe(RED);
-  expect(await page.evaluate(() => document.fonts.load('500 24px "Hanken Grotesk"').then((fonts) => fonts.length))).toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.fonts.load('600 24px "Outfit"').then((fonts) => fonts.length))).toBeGreaterThan(0);
   await app.longPress();
   await page.getByRole('button', { name: 'Anleitung' }).click();
   await expect(page.getByRole('heading', { name: 'Tägliche Mitteilung' })).toBeVisible();
@@ -258,7 +258,7 @@ test('layout follows the design and never crops', async ({ app, page, image }) =
   expect(boxes.title.top).toBeGreaterThan(70);
   expect(boxes.title.top).toBeLessThan(80);
   expect(boxes.frame.width).toBeCloseTo(342, 0);
-  expect(boxes.photo.width).toBeCloseTo(302, 0);
+  expect(boxes.photo.width).toBeCloseTo(342, 0);
   expect(boxes.date.top - boxes.frame.bottom).toBeCloseTo(22, 0);
 
   for (const [width, height] of [[390, 844], [320, 568], [844, 390], [412, 839], [1024, 768]]) {

@@ -20,4 +20,4 @@ npm run serve
 
 `npm run serve` zeigt den letzten Stand von `npm run build` unter http://localhost:4365/365/.
 
-Schrift: Hanken Grotesk (SIL Open Font License 1.1). PDF-Anzeige: pdf.js (Apache 2.0). Beide Lizenzen werden mit ausgeliefert.
+Schrift: Outfit (SIL Open Font License 1.1). PDF-Anzeige: pdf.js (Apache 2.0). Beide Lizenzen werden mit ausgeliefert.

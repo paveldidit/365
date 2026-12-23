@@ -13,6 +13,7 @@ App und Mac-Seite sind gebaut und lokal getestet. Veröffentlicht wird automatis
 - **Neue ZIP ohne `titles.txt`:** Der gemeinsame Titel bleibt, Einzeltitel entfallen.
 - **Änderungsdatum** einer Datei wird auf der Mac-Seite nie als Tag benutzt.
 - **Safari am Mac** kann die gespeicherte ZIP sofort entpacken. Die Seite erklärt den Ausweg.
+- **Design „Weinrot und Koralle“:** aus neun Entwürfen gewählt. Das frühere hellgraue Design wirkte zu langweilig, helles Rosa und ein verspieltes Icon waren nicht gewünscht.
 
 ## Geprüft
 
@@ -21,7 +22,7 @@ Unit-Tests und Browsertests in WebKit (iPhone-Größe) und Chromium (Pixel-Grö�
 ## Offene Prüfungen (echte Geräte)
 
 1. Pixel: Testpaket laden, Neustart, Flugmodus.
-2. iPhone: installieren, ZIP aus Signal sichern und auswählen.
+2. iPhone: installieren, Uhr oben gut lesbar, ZIP aus Signal sichern und auswählen.
 3. iPhone: 365 Bilder laden, nach Neustart noch da.
 4. iPhone: langer Druck auf den Titel öffnet das Menü.
 5. iPhone: tägliche Mitteilung über „Kurzbefehle“, Menünamen vergleichen.

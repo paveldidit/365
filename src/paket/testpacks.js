@@ -44,9 +44,9 @@ function drawPlaceholder(day, noise) {
   context.drawImage(noise, -(day % 100), -(day % 90));
   context.fillStyle = '#22282a';
   context.textAlign = 'center';
-  context.font = '500 150px "Hanken Grotesk", sans-serif';
+  context.font = '600 150px "Outfit", sans-serif';
   context.fillText(day === LEAP_DAY ? '29.2.' : String(day), width / 2, height / 2);
-  context.font = '400 64px "Hanken Grotesk", sans-serif';
+  context.font = '400 64px "Outfit", sans-serif';
   context.fillText(formatDay(day), width / 2, height / 2 + 110);
   return canvas;
 }

@@ -1,34 +1,38 @@
-# Gestaltung „Passepartout“
+# Gestaltung „Weinrot und Koralle“
 
-Ruhig und schlicht, wie eine Galerie. Keine Verläufe, keine Emojis, keine verspielten Elemente.
+Dunkles Weinrot, ein kräftiger Korallton, runde Fotoecken. Farbig, aber nicht grell und nicht verspielt. Keine Verläufe, keine Emojis, keine Schatten, kein helles Rosa als Fläche.
 
 ## Farben
 
+Alle Werte stehen als Variablen in `src/shared/base.css` und gelten für App und Mac-Seite.
+
 | Zweck | Wert |
 |---|---|
-| Grund | `#dfe2e2` |
-| Text | `#22282a` |
-| Nebentext | `#454d4f`, Datum `#50585a`, Hinweise `#596163` |
-| Weiß | `#ffffff` |
-| Linien | `#d5d9da` |
-| Feld- und Knopfrahmen | `#7d8688` |
-| Warnfarbe, sparsam | `#a3301f` |
-| Leeres Passepartout | `#eceeee` |
-| Raster vorhanden / doppelt / fehlt | `#b4c1c4` / `#22282a` / weiß mit 2px `#a3301f` |
+| Grund | `#561226` |
+| Flächen (Menü, Tafel) | `#6b1b33` |
+| Eingabefelder | `#430c1c` |
+| Leeres Foto, Fortschritt-Spur | `#7c2740` |
+| Text, Datum | `#ffffff` |
+| Nebentext, Hinweise | `#f6cdc3` |
+| Linien / Feld- und Knopfrahmen | `#8d4357` / `#c9959f` |
+| Akzent mit Text darauf | `#f0705f` mit `#3a0915` |
+| Warntext / Löschknopf | `#ffb4a8` / `#c3202f` |
+| Raster vorhanden / doppelt / fehlt | Akzent / weiß / Feldfarbe mit 2px Warntext-Rahmen |
 
-Kontrast mindestens 4,5:1. Ecken 4px. Schatten: `0 1px 2px rgba(28,34,36,0.16), 0 10px 26px rgba(28,34,36,0.12)`.
+Kontrast von Text mindestens 4,5:1. Ecken: Knöpfe und Felder 14px, Foto und Flächen 24px, kleines Foto 20px.
 
 ## Schrift
 
-Hanken Grotesk 400 und 500, selbst ausgeliefert. Größen wachsen mit der Systemschrift (`--u` in `src/shared/base.css`).
+Outfit 400 und 600, selbst ausgeliefert. Größen wachsen mit der Systemschrift (`--u` in `src/shared/base.css`).
 
 ## Ansichten (Basis 390 × 844)
 
-- **Tagesansicht:** Titel 24px/500, zentriert, etwa 76px von oben. Foto mittig im Restraum, weißer Rahmen 342px breit mit 20px Rand, nie beschnitten. 22px darunter das Datum, 16px. Sonst nichts.
-- **Erster Start:** leeres Passepartout 210px, Überschrift 26px, Text 17px, unten „Fotos laden“ (gefüllt, 52px) und „Anleitung“ (Rahmen).
-- **Geladen:** dasselbe Passepartout mit dem heutigen Foto, echte Anzahl, „Foto von heute ansehen“.
-- **Menü:** weiße Fläche von unten über `rgba(28,34,36,0.45)`. Titelfeld, Zeilen mit Trennlinien und Erklärung, „Alles löschen“ in Warnfarbe, „Fertig“.
-- **Anleitung:** weiße Seite, Überschrift 26px, drei nummerierte Abschnitte, „Fertig“.
-- **Querformat am Handy:** kleinerer Titel, 12px Rand, damit das Foto groß bleibt.
-- **Mac-Seite:** links 340px (Überschrift 34px, Auswahl, Titel, unten „ZIP speichern“ mit Größe), rechts weiße Tafel mit Jahresraster, fehlende und doppelte Tage auch in Worten.
-- **Icon:** weißes Passepartout auf `#dfe2e2` (`src/app/icons/icon.svg`, PNGs mit `scripts/make-icons.mjs`).
+- **Tagesansicht:** Titel 28px/600, zentriert, etwa 76px von oben. Foto mittig im Restraum, 342px breit, ohne Rahmen, runde Ecken, sonst nie beschnitten. 22px darunter das Datum, 19px. Sonst nichts.
+- **Erster Start:** leere Fotofläche 210px, Überschrift 26px, Text 17px, unten „Fotos laden“ (Akzent, 52px) und „Anleitung“ (Rahmen).
+- **Geladen:** an derselben Stelle das heutige Foto, echte Anzahl, „Foto von heute ansehen“.
+- **Menü:** Fläche von unten über `rgba(30,4,12,0.6)`. Titelfeld, Zeilen mit Trennlinien und Erklärung, „Alles löschen“ in Warnfarbe, „Fertig“.
+- **Anleitung:** Seite auf dem Grund, Überschrift 26px, drei nummerierte Abschnitte, Nummern im Akzent, „Fertig“.
+- **Querformat am Handy:** kleinerer Titel, damit das Foto groß bleibt.
+- **Statusleiste am iPhone:** durchsichtig mit weißer Uhr (`black-translucent`). Ein Streifen im Grundton hält gescrollten Text von der Uhr fern.
+- **Mac-Seite:** links 340px (Überschrift 34px, Auswahl, Titel, unten „ZIP speichern“ mit Größe), rechts Tafel mit Jahresraster, fehlende und doppelte Tage auch in Worten.
+- **Icon:** „365“ in Outfit 600, Koralle auf Weinrot (`src/app/icons/icon.svg`, PNGs mit `scripts/make-icons.mjs`).
