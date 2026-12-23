@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="theme-color" content="#dfe2e2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="365">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>365</title>
+<link rel="manifest" href="/365/manifest.webmanifest">
+<link rel="icon" href="/365/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/365/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/365/shared/base.css">
+<link rel="stylesheet" href="/365/app.css">
+<script type="module" src="/365/app.js"></script>
+</head>
+<body>
+<noscript><p>Diese App braucht JavaScript.</p></noscript>
+
+<main id="day-view" class="day-view" hidden>
+  <div id="title-area" class="title-area"><h1 id="day-title" class="day-title"></h1></div>
+  <button id="open-menu" class="open-menu" type="button">Menü öffnen</button>
+  <div id="stage" class="stage">
+    <div id="day-frame" class="mat day-frame"><img id="day-photo" alt="Foto des Tages" draggable="false"></div>
+    <p id="day-date" class="day-date"></p>
+  </div>
+</main>
+
+<main id="card-view" class="card-view" hidden>
+  <div class="card-body">
+    <div id="card-frame" class="mat small-frame"><div id="card-empty" class="small-empty"></div><img id="card-photo" alt="Foto von heute" hidden></div>
+    <h1 id="card-heading" tabindex="-1"></h1>
+    <p id="card-text" class="card-text"></p>
+    <div id="card-progress" hidden>
+      <progress id="progress-bar" max="1" value="0" aria-label="Fortschritt"></progress>
+    </div>
+    <div id="card-notice" class="card-notice" hidden></div>
+  </div>
+  <div class="card-actions">
+    <button id="card-primary" class="button button-primary" type="button"></button>
+    <button id="card-secondary" class="button" type="button"></button>
+  </div>
+</main>
+
+<input id="file-input" type="file" accept=".zip,application/zip,application/x-zip-compressed" class="visually-hidden" aria-hidden="true" tabindex="-1">
+
+<dialog id="menu" class="menu" aria-label="Menü">
+  <div id="menu-sheet" class="menu-sheet" tabindex="-1" autofocus>
+    <div class="menu-title">
+      <label for="title-input">Titel</label>
+      <input id="title-input" class="field" type="text" maxlength="200" autocomplete="off" enterkeyhint="done">
+      <p id="title-hint" class="hint"></p>
+    </div>
+    <div id="menu-rows">
+      <button id="menu-load" class="menu-row" type="button"><span>Andere Fotos laden</span><small>Ersetzt die jetzigen Fotos durch eine neue ZIP-Datei.</small></button>
+      <button id="menu-guide" class="menu-row" type="button"><span>Anleitung</span><small>Installieren, Fotos laden, tägliche Mitteilung.</small></button>
+      <button id="menu-delete" class="menu-row menu-row-warning" type="button"><span>Alles löschen</span><small>Entfernt alle Fotos und Titel aus dieser App.</small></button>
+    </div>
+    <div id="menu-confirm" class="menu-confirm" role="group" aria-labelledby="confirm-heading" hidden>
+      <h2 id="confirm-heading" tabindex="-1">Wirklich alles löschen?</h2>
+      <p>Fotos und Titel werden aus dieser App entfernt. Zum Wiederherstellen brauchst du die ZIP-Datei.</p>
+      <button id="confirm-delete" class="button button-warning" type="button">Ja, alles löschen</button>
+      <button id="cancel-delete" class="button" type="button">Abbrechen</button>
+    </div>
+    <button id="menu-done" class="button button-primary menu-done" type="button">Fertig</button>
+  </div>
+</dialog>
+
+<dialog id="guide" class="guide" aria-labelledby="guide-heading">
+  <article class="guide-page">
+    <h1 id="guide-heading" tabindex="-1" autofocus>Anleitung</h1>
+    <section>
+      <h2><span class="number">1</span>App installieren</h2>
+      <ol>
+        <li>Öffne diese Seite auf dem iPhone in Safari.</li>
+        <li>Tippe auf „Teilen“ (Quadrat mit Pfeil nach oben). Siehst du das Zeichen nicht, tippe zuerst auf die drei Punkte neben der Adresse.</li>
+        <li>Wähle „Zum Home-Bildschirm“. Fehlt der Eintrag, tippe auf „Mehr“ oder wische die Liste nach oben.</li>
+        <li>Lass „Als Web-App öffnen“ eingeschaltet, falls es angezeigt wird, und tippe auf „Hinzufügen“.</li>
+        <li>Öffne „365“ ab jetzt immer vom Home-Bildschirm.</li>
+      </ol>
+    </section>
+    <section>
+      <h2><span class="number">2</span>Fotos laden</h2>
+      <ol>
+        <li>Halte in Signal die ZIP-Datei im Chat gedrückt und tippe auf „Teilen“.</li>
+        <li>Wähle „In Dateien sichern“, dann einen Ordner und „Sichern“.</li>
+        <li>Öffne „365“ vom Home-Bildschirm und tippe auf „Fotos laden“.</li>
+        <li>Wähle die ZIP-Datei aus und lass die App offen, bis alle Fotos da sind.</li>
+      </ol>
+      <p>Später findest du „Andere Fotos laden“ im Menü. Es öffnet sich, wenn du lange auf den Titel über dem Foto drückst.</p>
+    </section>
+    <section>
+      <h2><span class="number">3</span>Tägliche Mitteilung</h2>
+      <ol>
+        <li>Öffne die Apple-App „Kurzbefehle“ und tippe auf „Automation“.</li>
+        <li>Lege eine neue Automation an und wähle „Tageszeit“.</li>
+        <li>Stelle die Uhrzeit ein, dazu „Täglich“ und „Sofort ausführen“, und tippe auf „Weiter“.</li>
+        <li>Beginne eine neue leere Automation und füge die Aktion „Mitteilung anzeigen“ hinzu.</li>
+        <li>Schreibe einen Text, zum Beispiel „Dein Foto für heute ist da“, und tippe auf „Fertig“.</li>
+      </ol>
+      <p>Die Uhrzeit änderst du später an derselben Stelle. Die Mitteilung ist nur eine Erinnerung. Öffne danach „365“ vom Home-Bildschirm.</p>
+    </section>
+    <p class="guide-note">Je nach iOS-Version können einzelne Einträge etwas anders heißen.</p>
+    <button id="guide-done" class="button button-primary" type="button">Fertig</button>
+  </article>
+</dialog>
+</body>
+</html>

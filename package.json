@@ -1,0 +1,19 @@
+{
+  "name": "app-365",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "npm run build && node --test tests/unit/*.test.mjs",
+    "e2e": "playwright test",
+    "check": "npm test && playwright test --trace off"
+  },
+  "devDependencies": {
+    "@fontsource/hanken-grotesk": "5.3.1",
+    "@playwright/test": "1.66.1",
+    "fflate": "0.8.4",
+    "pdfjs-dist": "6.5.438"
+  }
+}
