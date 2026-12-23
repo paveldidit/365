@@ -20,16 +20,17 @@ App und Mac-Seite sind veröffentlicht: https://paveldidit.github.io/365/ und ht
 
 Unit-Tests und Browsertests in WebKit (iPhone-Größe) und Chromium (Pixel-Größe), auch mit 365 Bildern in realistischer Größe. Der Workflow prüft nach jeder Veröffentlichung die echte Adresse.
 
+Am Pixel vom Nutzer geprüft und in Ordnung (23.12.2026): Testpaket laden, Neustart, Flugmodus.
+
 ## Offene Prüfungen (echte Geräte)
 
-1. Pixel: Testpaket laden, Neustart, Flugmodus.
-2. iPhone: installieren, Uhr oben gut lesbar, ZIP aus Signal sichern und auswählen.
-3. iPhone: 365 Bilder laden, nach Neustart noch da.
-4. iPhone: langer Druck auf den Titel öffnet das Menü.
-5. iPhone: tägliche Mitteilung über „Kurzbefehle“, Menünamen vergleichen.
+1. iPhone: installieren, Uhr oben gut lesbar, ZIP aus Signal sichern und auswählen.
+2. iPhone: 365 Bilder laden, nach Neustart noch da.
+3. iPhone: langer Druck auf den Titel öffnet das Menü.
+4. iPhone: tägliche Mitteilung über „Kurzbefehle“, Menünamen vergleichen.
 
-„Tageszeit“ und „Mitteilung anzeigen“ stehen so in Apples Anleitung, „Teilen“ in den Signal-Übersetzungen. Die übrigen Menünamen stammen aus Fachartikeln. Nichts davon wurde am Gerät ausprobiert. Was ein Tipp auf die Mitteilung öffnet, ist nicht belegt und wird nicht behauptet.
+„Tageszeit“ und „Mitteilung anzeigen“ stehen so in Apples Anleitung, „Teilen“ in den Signal-Übersetzungen. Die übrigen Menünamen stammen aus Fachartikeln. Nichts davon wurde am iPhone ausprobiert. Was ein Tipp auf die Mitteilung öffnet, ist nicht belegt und wird nicht behauptet.
 
 ## Nächster Schritt
 
-Prüfungen am Pixel, danach einmalig am iPhone.
+Einmalig die Prüfungen am iPhone.
