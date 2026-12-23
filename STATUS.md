@@ -11,6 +11,7 @@ App und Mac-Seite sind gebaut und lokal getestet. Veröffentlicht wird automatis
 - **Fehlender Tag:** das letzte Foto davor, mit dessen Titel.
 - **Unpassende Dateien in einer ZIP** werden genannt und ausgelassen. Ist kein Foto brauchbar oder die ZIP beschädigt, bleibt der alte Stand.
 - **Neue ZIP ohne `titles.txt`:** Der gemeinsame Titel bleibt, Einzeltitel entfallen.
+- **Datum unter dem Foto** ist im Menü abschaltbar. Die Einstellung bleibt bei neuen Fotos erhalten, „Alles löschen“ setzt sie zurück.
 - **Änderungsdatum** einer Datei wird auf der Mac-Seite nie als Tag benutzt.
 - **Safari am Mac** kann die gespeicherte ZIP sofort entpacken. Die Seite erklärt den Ausweg.
 
