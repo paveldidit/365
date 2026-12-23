@@ -13,12 +13,12 @@ await rm(dist, { recursive: true, force: true });
 await cp(from('src/app'), dist, { recursive: true });
 await cp(from('src/shared'), to('shared'), { recursive: true });
 
-const font = from('node_modules/@fontsource/hanken-grotesk');
+const font = from('node_modules/@fontsource/outfit');
 await mkdir(to('fonts'), { recursive: true });
 await cp(path.join(font, 'LICENSE'), to('fonts/LICENSE.txt'));
 for (const subset of ['latin', 'latin-ext']) {
-  for (const weight of [400, 500]) {
-    const name = `hanken-grotesk-${subset}-${weight}-normal.woff2`;
+  for (const weight of [400, 600]) {
+    const name = `outfit-${subset}-${weight}-normal.woff2`;
     await cp(path.join(font, 'files', name), to('fonts', name));
   }
 }

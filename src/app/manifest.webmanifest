@@ -6,8 +6,8 @@
   "start_url": "/365/",
   "scope": "/365/",
   "display": "standalone",
-  "background_color": "#dfe2e2",
-  "theme_color": "#dfe2e2",
+  "background_color": "#561226",
+  "theme_color": "#561226",
   "icons": [
     { "src": "/365/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/365/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },

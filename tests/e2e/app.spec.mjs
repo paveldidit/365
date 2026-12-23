@@ -75,7 +75,7 @@ test('works without any connection', async ({ app, page, image, server }) => {
   await page.reload();
   await expect(app.title).toHaveText('Unser Kalender');
   expect(await app.color()).toBe(RED);
-  expect(await page.evaluate(() => document.fonts.load('500 24px "Hanken Grotesk"').then((fonts) => fonts.length))).toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.fonts.load('600 24px "Outfit"').then((fonts) => fonts.length))).toBeGreaterThan(0);
   await app.longPress();
   await page.getByRole('button', { name: 'Anleitung' }).click();
   await expect(page.getByRole('heading', { name: 'Tägliche Mitteilung' })).toBeVisible();
@@ -258,7 +258,7 @@ test('layout follows the design and never crops', async ({ app, page, image }) =
   expect(boxes.title.top).toBeGreaterThan(70);
   expect(boxes.title.top).toBeLessThan(80);
   expect(boxes.frame.width).toBeCloseTo(342, 0);
-  expect(boxes.photo.width).toBeCloseTo(302, 0);
+  expect(boxes.photo.width).toBeCloseTo(342, 0);
   expect(boxes.date.top - boxes.frame.bottom).toBeCloseTo(22, 0);
   expect((boxes.frame.top + boxes.frame.bottom) / 2).toBeCloseTo(422, 0);
 
@@ -289,6 +289,16 @@ test('the installed iPhone app counts the clock area when centering', async ({ a
   await loadThree(app, image);
   const box = await page.locator('#day-frame').boundingBox();
   expect(47 + box.y + box.height / 2).toBeCloseTo(422, 0);
+});
+
+test('the photo stays centered when the page reaches under the clock', async ({ app, page, image, server }) => {
+  server.overrides.set('/365/app.css', (body) => `${body}\nbody::before { height: 47px; }`);
+  await page.setViewportSize({ width: 390, height: 797 });
+  await page.addInitScript(() => Object.defineProperty(screen, 'height', { get: () => 844 }));
+  await app.open({ now: NOON });
+  await loadThree(app, image);
+  const box = await page.locator('#day-frame').boundingBox();
+  expect(box.y + box.height / 2).toBeCloseTo(422, 0);
 });
 
 test('menu: the date can be switched off and stays off', async ({ app, page, image }) => {

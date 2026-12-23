@@ -123,9 +123,12 @@ async function refreshDay() {
 /** In the middle of the screen, as large as possible there, never cropped. */
 function fitPhoto() {
   if ($('day-view').hidden) return;
-  // iOS places the page below the clock; the design counts from the screen edge.
+  // The design counts from the screen edge. iOS places the page below the clock
+  // in apps installed with the first version, and under the clock since then.
   const portrait = matchMedia('(orientation: portrait)').matches;
-  const statusBar = navigator.standalone === true && portrait ? Math.min(62, Math.max(0, screen.height - innerHeight)) : 0;
+  const missing = navigator.standalone === true && portrait ? Math.min(62, Math.max(0, screen.height - innerHeight)) : 0;
+  const underClock = parseFloat(getComputedStyle(document.body, '::before').height) > 0;
+  const statusBar = underClock ? 0 : missing;
   $('day-view').style.setProperty('--status-bar', `${statusBar}px`);
 
   const image = $('day-photo');
@@ -136,7 +139,7 @@ function fitPhoto() {
   const dateHeight = date.hidden ? 0 : date.offsetHeight + parseFloat(getComputedStyle(date).marginTop);
   const space = $('stage').clientHeight - parseFloat(stage.paddingBottom) - dateHeight;
   // Middle of the screen, measured from the top of the stage.
-  const middle = ($('day-view').clientHeight - statusBar) / 2 - $('title-area').offsetHeight;
+  const middle = ($('day-view').clientHeight + missing) / 2 - statusBar - $('title-area').offsetHeight;
   const centered = 2 * Math.min(middle, space - middle);
   // A long title in very large type leaves too little room around the middle.
   const height = Math.max(centered, space * 0.75);
