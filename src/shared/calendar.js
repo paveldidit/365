@@ -36,11 +36,6 @@ export function formatDay(day) {
   return `${parts.day}. ${MONTHS[parts.month - 1]}`;
 }
 
-/** Google Photos search for this day in every year. Contains nothing but the date. */
-export function googlePhotosLink(day) {
-  return `https://photos.google.com/search/${encodeURIComponent(formatDay(day))}`;
-}
-
 /** Which stored photo to show on a day: its own, or the closest one before it. */
 export function resolvePhotoDay(day, available) {
   const has = available instanceof Set ? available : new Set(available);

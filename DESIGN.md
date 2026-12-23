@@ -27,7 +27,7 @@ Outfit 400 und 600, selbst ausgeliefert. Größen wachsen mit der Systemschrift 
 
 ## Ansichten (Basis 390 × 844)
 
-- **Tagesansicht:** Titel 28px/600, zentriert, etwa 76px von oben. Foto genau in der Mitte des Bildschirms, auch wenn es dafür etwas kleiner wird (Ausnahme: langer Titel in sehr großer Schrift), 342px breit, ohne Rahmen, eckig, nie beschnitten (nur „Runde Ecken“ rundet ab). 22px darunter das Datum, 19px, im Menü abschaltbar. Ganz unten „Weitere Fotos dieses Tages“ (Rahmen, 44px, 16px), im Querformat am Handy klein in der Ecke unten rechts. Sonst nichts.
+- **Tagesansicht:** Titel 28px/600, zentriert, etwa 76px von oben. Foto genau in der Mitte des Bildschirms, auch wenn es dafür etwas kleiner wird (Ausnahme: langer Titel in sehr großer Schrift), 342px breit, ohne Rahmen, eckig, nie beschnitten (nur „Runde Ecken“ rundet ab). 22px darunter das Datum, 19px, im Menü abschaltbar. Sonst nichts.
 - **Erster Start:** leere Fotofläche 210px, Überschrift 26px, Text 17px, unten „Fotos laden“ (Akzent, 52px) und „Anleitung“ (Rahmen).
 - **Geladen:** an derselben Stelle das heutige Foto, echte Anzahl, „Foto von heute ansehen“.
 - **Menü:** Fläche von unten über `rgba(30,4,12,0.6)`. Titelfeld, Schalter „Datum anzeigen“ (48 × 28px, rund, eingeschaltet im Akzent), Schalter „Runde Ecken“, Zeilen mit Trennlinien und Erklärung, „Alles löschen“ in Warnfarbe, „Fertig“.
