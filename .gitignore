@@ -1,0 +1,12 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.DS_Store
+# Never commit photos or photo packages
+*.zip
+*.jpg
+*.jpeg
+*.heic
+*.pdf
+titles.txt

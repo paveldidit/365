@@ -1,0 +1,33 @@
+# Stand
+
+App und Mac-Seite sind gebaut und getestet. Veröffentlicht wird automatisch aus `main`.
+
+## Was gilt und warum
+
+- **Kein Server, keine Push-Nachrichten.** Web Push bräuchte einen Server. Die tägliche Erinnerung läuft über „Kurzbefehle“.
+- **ZIP über „Dateien“.** Safari auf iOS kann nicht als Ziel zum Teilen dienen.
+- **Zuerst installieren.** Safari und die installierte App können getrennte Speicher haben. Safari auf dem iPhone zeigt deshalb zuerst einen Hinweis.
+- **Paketgröße höchstens 92 MB.** Signal nimmt je nach Quelle 100 oder 200 MB je Datei an. Große Fotos werden nur so weit verkleinert wie nötig.
+- **Fehlender Tag:** das letzte Foto davor, mit dessen Titel.
+- **Unpassende Dateien in einer ZIP** werden genannt und ausgelassen. Ist kein Foto brauchbar oder die ZIP beschädigt, bleibt der alte Stand.
+- **Neue ZIP ohne `titles.txt`:** Der gemeinsame Titel bleibt, Einzeltitel entfallen.
+- **Änderungsdatum** einer Datei wird auf der Mac-Seite nie als Tag benutzt.
+- **Safari am Mac** kann die gespeicherte ZIP sofort entpacken. Die Seite erklärt den Ausweg.
+
+## Geprüft
+
+Unit-Tests und Browsertests in WebKit (iPhone-Größe) und Chromium (Pixel-Größe), auch mit 365 Bildern in realistischer Größe. Der Workflow prüft nach jeder Veröffentlichung die echte Adresse.
+
+## Offene Prüfungen (echte Geräte)
+
+1. Pixel: Testpaket laden, Neustart, Flugmodus.
+2. iPhone: installieren, ZIP aus Signal sichern und auswählen.
+3. iPhone: 365 Bilder laden, nach Neustart noch da.
+4. iPhone: langer Druck auf den Titel öffnet das Menü.
+5. iPhone: tägliche Mitteilung über „Kurzbefehle“, Menünamen vergleichen.
+
+Die Menünamen in der Anleitung stammen aus Fachartikeln und den Signal-Übersetzungen, nicht aus einem Versuch am Gerät. Was ein Tipp auf die Mitteilung öffnet, ist nicht belegt und wird nicht behauptet.
+
+## Nächster Schritt
+
+Prüfungen am Pixel, danach einmalig am iPhone.

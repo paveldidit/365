@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dfe2e2">
+<title>Fotopaket erstellen</title>
+<link rel="icon" href="/365/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/365/paket/shared/base.css">
+<link rel="stylesheet" href="/365/paket/paket.css">
+<script type="module" src="/365/paket/paket.js"></script>
+</head>
+<body>
+<noscript><p>Diese Seite braucht JavaScript.</p></noscript>
+<div class="layout">
+  <main class="controls">
+    <h1>Fotopaket erstellen</h1>
+    <p class="promise">Alles bleibt auf diesem Rechner. Nichts wird hochgeladen.</p>
+
+    <section class="block">
+      <button id="pick-folder" class="button" type="button">Ordner auswählen</button>
+      <button id="pick-files" class="button" type="button">Dateien oder ZIP auswählen</button>
+      <p class="note">JPEG, PNG und PDF. Der Tag kommt aus dem Dateinamen (1 bis 365), sonst aus dem Aufnahmedatum.</p>
+      <p id="read-status" class="note" role="status"></p>
+      <button id="clear" class="link" type="button" hidden>Auswahl leeren</button>
+      <input id="folder-input" class="visually-hidden" type="file" webkitdirectory multiple tabindex="-1" aria-hidden="true">
+      <input id="files-input" class="visually-hidden" type="file" multiple tabindex="-1" aria-hidden="true">
+    </section>
+
+    <section class="block">
+      <label for="title">Titel über den Fotos</label>
+      <input id="title" class="field" type="text" maxlength="200" autocomplete="off">
+      <p id="title-note" class="note">Eine vorhandene titles.txt wird mit übernommen.</p>
+    </section>
+
+    <section id="test-tools" class="block" hidden>
+      <h2>Testpakete</h2>
+      <p class="note">Platzhalterbilder zum Ausprobieren, hier im Browser erzeugt.</p>
+      <button id="test-small" class="button" type="button">Kleines Testpaket</button>
+      <button id="test-full" class="button" type="button">Testpaket mit 365 Bildern</button>
+      <p id="test-status" class="note" role="status"></p>
+    </section>
+
+    <section class="save">
+      <button id="save" class="button button-primary" type="button" disabled>ZIP speichern</button>
+      <p id="save-status" class="note" role="status">Noch keine Fotos ausgewählt.</p>
+    </section>
+  </main>
+
+  <section class="panel" aria-labelledby="summary">
+    <h2 id="summary">0 von 365 Tagen haben ein Foto</h2>
+    <p id="origin" class="note"></p>
+    <ul class="legend" aria-label="Legende">
+      <li><span class="swatch present"></span>vorhanden</li>
+      <li><span class="swatch double"></span>doppelt</li>
+      <li><span class="swatch missing"></span>fehlt</li>
+    </ul>
+    <div id="year" class="year"></div>
+    <div id="details" class="details"></div>
+  </section>
+</div>
+</body>
+</html>
