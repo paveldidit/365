@@ -1,4 +1,4 @@
-import { dayFromDate, formatDay, googlePhotosLink, millisecondsUntilMidnight, resolvePhotoDay } from './shared/calendar.js';
+import { dayFromDate, formatDay, millisecondsUntilMidnight, resolvePhotoDay } from './shared/calendar.js';
 import { cleanTitle, titleFor } from './shared/titles.js';
 import { cleanUpInterruptedImport, importZip } from './importer.js';
 import { deleteEverything, readPhoto, readState, saveCommonTitle, saveRoundCorners, saveShowDate } from './storage.js';
@@ -115,7 +115,6 @@ async function refreshDay() {
     $('day-title').hidden = !title;
     $('day-date').textContent = formatDay(day);
     $('day-date').hidden = state.showDate === false;
-    $('day-more').href = googlePhotosLink(day);
     applyCorners();
     $('day-photo').alt = `Foto zum ${formatDay(day)}`;
     $('card-view').hidden = true;
@@ -144,11 +143,7 @@ function fitPhoto() {
   const date = $('day-date');
   const width = Math.min($('stage').clientWidth - parseFloat(stage.paddingLeft) - parseFloat(stage.paddingRight), 760);
   const dateHeight = date.hidden ? 0 : date.offsetHeight + parseFloat(getComputedStyle(date).marginTop);
-  const more = $('day-more');
-  const moreStyle = getComputedStyle(more);
-  // On a phone in landscape the button sits in the corner and takes no height.
-  const moreHeight = moreStyle.position === 'absolute' ? 0 : more.offsetHeight + parseFloat(moreStyle.getPropertyValue('--gap'));
-  const space = $('stage').clientHeight - parseFloat(stage.paddingBottom) - dateHeight - moreHeight;
+  const space = $('stage').clientHeight - parseFloat(stage.paddingBottom) - dateHeight;
   // Middle of the screen, measured from the top of the stage.
   const middle = ($('day-view').clientHeight + missing) / 2 - statusBar - $('title-area').offsetHeight;
   const centered = 2 * Math.min(middle, space - middle);
