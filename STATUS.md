@@ -1,6 +1,6 @@
 # Stand
 
-App und Mac-Seite sind gebaut und getestet. Veröffentlicht wird automatisch aus `main`.
+App und Mac-Seite sind gebaut und lokal getestet. Veröffentlicht wird automatisch, sobald der Stand in `main` ist.
 
 ## Was gilt und warum
 
@@ -26,7 +26,7 @@ Unit-Tests und Browsertests in WebKit (iPhone-Größe) und Chromium (Pixel-Grö�
 4. iPhone: langer Druck auf den Titel öffnet das Menü.
 5. iPhone: tägliche Mitteilung über „Kurzbefehle“, Menünamen vergleichen.
 
-Die Menünamen in der Anleitung stammen aus Fachartikeln und den Signal-Übersetzungen, nicht aus einem Versuch am Gerät. Was ein Tipp auf die Mitteilung öffnet, ist nicht belegt und wird nicht behauptet.
+„Tageszeit“ und „Mitteilung anzeigen“ stehen so in Apples Anleitung, „Teilen“ in den Signal-Übersetzungen. Die übrigen Menünamen stammen aus Fachartikeln. Nichts davon wurde am Gerät ausprobiert. Was ein Tipp auf die Mitteilung öffnet, ist nicht belegt und wird nicht behauptet.
 
 ## Nächster Schritt
 
