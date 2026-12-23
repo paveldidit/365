@@ -1,7 +1,7 @@
 import { dayFromDate, formatDay, millisecondsUntilMidnight, resolvePhotoDay } from './shared/calendar.js';
 import { cleanTitle, titleFor } from './shared/titles.js';
 import { cleanUpInterruptedImport, importZip } from './importer.js';
-import { deleteEverything, readPhoto, readState, saveCommonTitle } from './storage.js';
+import { deleteEverything, readPhoto, readState, saveCommonTitle, saveShowDate } from './storage.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -109,6 +109,7 @@ async function refreshDay() {
     $('day-title').textContent = title;
     $('day-title').hidden = !title;
     $('day-date').textContent = formatDay(day);
+    $('day-date').hidden = state.showDate === false;
     $('day-photo').alt = `Foto zum ${formatDay(day)}`;
     $('card-view').hidden = true;
     $('day-view').hidden = false;
@@ -119,25 +120,35 @@ async function refreshDay() {
   }
 }
 
-/** As large as possible, never cropped: the frame follows the photo's shape. */
+/** In the middle of the screen, as large as possible there, never cropped. */
 function fitPhoto() {
   if ($('day-view').hidden) return;
-  // iOS places the page below the clock; the design counts from the screen edge.
+  // The design counts from the screen edge. iOS places the page below the clock
+  // in apps installed with the first version, and under the clock since then.
   const portrait = matchMedia('(orientation: portrait)').matches;
-  const statusBar = navigator.standalone === true && portrait ? Math.max(0, screen.height - innerHeight) : 0;
-  $('day-view').style.setProperty('--status-bar', `${Math.min(statusBar, 62)}px`);
+  const missing = navigator.standalone === true && portrait ? Math.min(62, Math.max(0, screen.height - innerHeight)) : 0;
+  const underClock = parseFloat(getComputedStyle(document.body, '::before').height) > 0;
+  const statusBar = underClock ? 0 : missing;
+  $('day-view').style.setProperty('--status-bar', `${statusBar}px`);
 
   const image = $('day-photo');
   const ratio = image.naturalWidth && image.naturalHeight ? image.naturalWidth / image.naturalHeight : 3 / 4;
   const stage = getComputedStyle($('stage'));
   const date = $('day-date');
   const width = Math.min($('stage').clientWidth - parseFloat(stage.paddingLeft) - parseFloat(stage.paddingRight), 760);
-  const height = $('stage').clientHeight - parseFloat(stage.paddingBottom)
-    - date.offsetHeight - parseFloat(getComputedStyle(date).marginTop);
+  const dateHeight = date.hidden ? 0 : date.offsetHeight + parseFloat(getComputedStyle(date).marginTop);
+  const space = $('stage').clientHeight - parseFloat(stage.paddingBottom) - dateHeight;
+  // Middle of the screen, measured from the top of the stage.
+  const middle = ($('day-view').clientHeight + missing) / 2 - statusBar - $('title-area').offsetHeight;
+  const centered = 2 * Math.min(middle, space - middle);
+  // A long title in very large type leaves too little room around the middle.
+  const height = Math.max(centered, space * 0.75);
   const mat = 2 * parseFloat(getComputedStyle($('day-frame')).paddingLeft);
   const photoWidth = Math.max(40, Math.min(width - mat, (height - mat) * ratio));
   $('day-frame').style.width = `${photoWidth + mat}px`;
-  $('day-frame').style.height = `${photoWidth / ratio + mat}px`;
+  const frameHeight = photoWidth / ratio + mat;
+  $('day-frame').style.height = `${frameHeight}px`;
+  $('day-frame').style.marginTop = `${Math.max(0, Math.min(middle - frameHeight / 2, space - frameHeight))}px`;
 }
 
 /* ---------- Loading photos ---------- */
@@ -253,6 +264,8 @@ function openMenu() {
   $('title-hint').textContent = own
     ? 'Gilt für alle Tage ohne eigenen Titel. Das heutige Foto hat einen eigenen.'
     : 'Steht über jedem Foto, das keinen eigenen Titel hat.';
+  $('date-switch').checked = state.showDate !== false;
+  $('date-hint').textContent = 'Steht unter dem Foto.';
   showDeleteQuestion(false);
   openDialog($('menu'));
 }
@@ -271,6 +284,18 @@ async function saveTitle() {
   } catch (error) {
     console.error(error);
     $('title-hint').textContent = 'Der Titel konnte nicht gespeichert werden.';
+  }
+}
+
+async function saveDateSwitch() {
+  const showDate = $('date-switch').checked;
+  try {
+    await saveShowDate(showDate);
+    await refreshDay();
+  } catch (error) {
+    console.error(error);
+    $('date-switch').checked = !showDate;
+    $('date-hint').textContent = 'Die Einstellung konnte nicht gespeichert werden.';
   }
 }
 
@@ -368,6 +393,7 @@ $('confirm-delete').addEventListener('click', deleteAll);
 $('menu-done').addEventListener('click', () => $('menu').close());
 $('guide-done').addEventListener('click', () => $('guide').close());
 $('title-input').addEventListener('input', saveTitle);
+$('date-switch').addEventListener('change', saveDateSwitch);
 $('title-input').addEventListener('keydown', (event) => { if (event.key === 'Enter') event.target.blur(); });
 $('menu').addEventListener('pointerdown', (event) => { if (event.target === $('menu')) $('menu').close(); });
 listenForLongPress($('title-area'));

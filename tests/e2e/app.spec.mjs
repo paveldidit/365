@@ -260,6 +260,7 @@ test('layout follows the design and never crops', async ({ app, page, image }) =
   expect(boxes.frame.width).toBeCloseTo(342, 0);
   expect(boxes.photo.width).toBeCloseTo(342, 0);
   expect(boxes.date.top - boxes.frame.bottom).toBeCloseTo(22, 0);
+  expect((boxes.frame.top + boxes.frame.bottom) / 2).toBeCloseTo(422, 0);
 
   for (const [width, height] of [[390, 844], [320, 568], [844, 390], [412, 839], [1024, 768]]) {
     await page.setViewportSize({ width, height });
@@ -273,9 +274,58 @@ test('layout follows the design and never crops', async ({ app, page, image }) =
       expect(boxes.frame.left, where).toBeGreaterThanOrEqual(23.5);
       expect(boxes.frame.right, where).toBeLessThanOrEqual(width - 23.5);
       expect(boxes.frame.top, where).toBeGreaterThanOrEqual(boxes.title.bottom);
+      expect(Math.abs((boxes.frame.top + boxes.frame.bottom - height) / 2), where).toBeLessThan(1);
+      expect(Math.abs((boxes.frame.left + boxes.frame.right - width) / 2), where).toBeLessThan(1);
       expect(boxes.date.bottom, where).toBeLessThanOrEqual(height);
     }
   }
+});
+
+test('the installed iPhone app counts the clock area when centering', async ({ app, page, image, browserName }) => {
+  test.skip(browserName !== 'webkit', 'only for iPhone');
+  await page.setViewportSize({ width: 390, height: 797 });
+  await page.addInitScript(() => Object.defineProperty(screen, 'height', { get: () => 844 }));
+  await app.open({ now: NOON });
+  await loadThree(app, image);
+  const box = await page.locator('#day-frame').boundingBox();
+  expect(47 + box.y + box.height / 2).toBeCloseTo(422, 0);
+});
+
+test('the photo stays centered when the page reaches under the clock', async ({ app, page, image, server }) => {
+  server.overrides.set('/365/app.css', (body) => `${body}\nbody::before { height: 47px; }`);
+  await page.setViewportSize({ width: 390, height: 797 });
+  await page.addInitScript(() => Object.defineProperty(screen, 'height', { get: () => 844 }));
+  await app.open({ now: NOON });
+  await loadThree(app, image);
+  const box = await page.locator('#day-frame').boundingBox();
+  expect(box.y + box.height / 2).toBeCloseTo(422, 0);
+});
+
+test('menu: the date can be switched off and stays off', async ({ app, page, image }) => {
+  await app.open({ now: NOON });
+  await loadThree(app, image);
+  const toggle = page.getByRole('switch', { name: 'Datum anzeigen' });
+  const openMenu = () => page.getByRole('button', { name: 'Menü öffnen' }).press('Enter');
+  const before = await page.locator('#day-frame').boundingBox();
+  await openMenu();
+  await expect(toggle).toBeChecked();
+  await page.getByText('Datum anzeigen').click();
+  await expect(app.date).toBeHidden();
+  await page.getByLabel('Titel').fill('Neuer Titel');
+  await page.getByRole('button', { name: 'Fertig' }).click();
+  await expect(app.title).toHaveText('Neuer Titel');
+  expect(await page.locator('#day-frame').boundingBox()).toEqual(before);
+
+  await page.reload();
+  await expect(app.title).toBeVisible();
+  await expect(app.date).toBeHidden();
+  await loadThree(app, image);
+  await expect(app.date).toBeHidden();
+  await openMenu();
+  await expect(toggle).not.toBeChecked();
+  await toggle.click();
+  await expect(app.date).toHaveText('23. Dezember');
+  await expect(app.date).toBeVisible();
 });
 
 test('a very large system font keeps everything reachable', async ({ app, page, image }) => {

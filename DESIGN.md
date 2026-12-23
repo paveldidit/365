@@ -27,10 +27,10 @@ Outfit 400 und 600, selbst ausgeliefert. Größen wachsen mit der Systemschrift 
 
 ## Ansichten (Basis 390 × 844)
 
-- **Tagesansicht:** Titel 28px/600, zentriert, etwa 76px von oben. Foto mittig im Restraum, 342px breit, ohne Rahmen, runde Ecken, sonst nie beschnitten. 22px darunter das Datum, 19px. Sonst nichts.
+- **Tagesansicht:** Titel 28px/600, zentriert, etwa 76px von oben. Foto genau in der Mitte des Bildschirms, auch wenn es dafür etwas kleiner wird (Ausnahme: langer Titel in sehr großer Schrift), 342px breit, ohne Rahmen, runde Ecken, sonst nie beschnitten. 22px darunter das Datum, 19px, im Menü abschaltbar. Sonst nichts.
 - **Erster Start:** leere Fotofläche 210px, Überschrift 26px, Text 17px, unten „Fotos laden“ (Akzent, 52px) und „Anleitung“ (Rahmen).
 - **Geladen:** an derselben Stelle das heutige Foto, echte Anzahl, „Foto von heute ansehen“.
-- **Menü:** Fläche von unten über `rgba(30,4,12,0.6)`. Titelfeld, Zeilen mit Trennlinien und Erklärung, „Alles löschen“ in Warnfarbe, „Fertig“.
+- **Menü:** Fläche von unten über `rgba(30,4,12,0.6)`. Titelfeld, Schalter „Datum anzeigen“ (48 × 28px, rund, eingeschaltet im Akzent), Zeilen mit Trennlinien und Erklärung, „Alles löschen“ in Warnfarbe, „Fertig“.
 - **Anleitung:** Seite auf dem Grund, Überschrift 26px, drei nummerierte Abschnitte, Nummern im Akzent, „Fertig“.
 - **Querformat am Handy:** kleinerer Titel, damit das Foto groß bleibt.
 - **Statusleiste am iPhone:** durchsichtig mit weißer Uhr (`black-translucent`). Ein Streifen im Grundton hält gescrollten Text von der Uhr fern.
